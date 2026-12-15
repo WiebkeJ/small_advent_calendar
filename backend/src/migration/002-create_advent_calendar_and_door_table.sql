@@ -1,0 +1,18 @@
+CREATE TABLE advent.advent_calendars (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  description TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE advent.doors (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  advent_calendar_id BIGINT NOT NULL,
+  door_number INTEGER NOT NULL,
+  position INTEGER NOT NULL,
+  picture_url VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (advent_calendar_id) REFERENCES advent.advent_calendars(id)
+);
